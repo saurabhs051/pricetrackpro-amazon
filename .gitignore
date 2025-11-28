@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Test outputs
+test-results.json
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+.cache/
+
+# Screenshots (keep folder structure but not actual images if needed)
+screenshots/*.png
+screenshots/*.jpg
+!screenshots/.gitkeep
+
+# Build artifacts (if any)
+dist-electron/
+builds/
+
+# Extension packaging
+*.zip
+*.crx
+*.pem
+

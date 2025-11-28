@@ -1,0 +1,433 @@
+/* PriceTrackPro - Content Script Styles */
+/* Styles for elements injected into Amazon pages */
+
+:root {
+  --pricetrack-primary: #FF6B35;
+  --pricetrack-primary-dark: #E55A2B;
+  --pricetrack-success: #10B981;
+  --pricetrack-bg: #FFFFFF;
+  --pricetrack-border: #E5E7EB;
+  --pricetrack-text: #1F2937;
+  --pricetrack-text-secondary: #6B7280;
+  --pricetrack-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Widget Container */
+.pricetrack-widget {
+  background: white;
+  border: 2px solid var(--pricetrack-primary);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: var(--pricetrack-shadow);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  animation: pricetrack-slideIn 0.4s ease-out;
+}
+
+@keyframes pricetrack-slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.pricetrack-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--pricetrack-border);
+}
+
+.pricetrack-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--pricetrack-text);
+  letter-spacing: -0.3px;
+}
+
+/* Content */
+.pricetrack-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pricetrack-desc {
+  font-size: 14px;
+  color: var(--pricetrack-text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Status Badge */
+.pricetrack-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #ECFDF5;
+  color: var(--pricetrack-success);
+}
+
+.pricetrack-status svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Stats */
+.pricetrack-stats {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: #F9FAFB;
+  border-radius: 10px;
+}
+
+.pricetrack-stats .stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pricetrack-stats .stat-label {
+  font-size: 11px;
+  color: var(--pricetrack-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pricetrack-stats .stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pricetrack-text);
+}
+
+/* Buttons */
+.pricetrack-btn {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.pricetrack-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pricetrack-btn-primary {
+  background: var(--pricetrack-primary);
+  color: white;
+}
+
+.pricetrack-btn-primary:hover:not(:disabled) {
+  background: var(--pricetrack-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.pricetrack-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.pricetrack-btn-secondary {
+  background: white;
+  color: var(--pricetrack-primary);
+  border: 2px solid var(--pricetrack-primary);
+}
+
+.pricetrack-btn-secondary:hover:not(:disabled) {
+  background: var(--pricetrack-primary);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.pricetrack-btn-secondary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Notification */
+.pricetrack-notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--pricetrack-text);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  z-index: 999999;
+  opacity: 0;
+  transform: translateX(400px);
+  transition: all 0.3s ease;
+  max-width: 400px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.pricetrack-notification.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.pricetrack-notification-success {
+  background: var(--pricetrack-success);
+}
+
+.pricetrack-notification-error {
+  background: #EF4444;
+}
+
+.pricetrack-notification-info {
+  background: #3B82F6;
+}
+
+.pricetrack-notification-warning {
+  background: #F59E0B;
+}
+
+/* Coupon Highlight */
+.pricetrack-highlight-coupon {
+  position: relative;
+  animation: pricetrack-pulse 2s ease-in-out infinite;
+}
+
+@keyframes pricetrack-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+}
+
+.pricetrack-highlight-coupon::before {
+  content: '💰 Save with this coupon!';
+  position: absolute;
+  top: -30px;
+  left: 0;
+  background: var(--pricetrack-success);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 10;
+  animation: pricetrack-bounce 2s ease-in-out infinite;
+}
+
+@keyframes pricetrack-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .pricetrack-widget {
+    padding: 16px;
+    margin: 16px 0;
+  }
+  
+  .pricetrack-notification {
+    bottom: 20px;
+    right: 20px;
+    left: 20px;
+    max-width: none;
+  }
+}
+
+/* ============================================================================
+   NEW FEATURES STYLES
+   ============================================================================ */
+
+/* Deal Score Badge */
+.pricetrack-deal-score {
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid;
+  margin: 12px 0;
+  animation: pricetrack-fadeIn 0.5s ease-out;
+}
+
+.deal-score-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.deal-score-emoji {
+  font-size: 24px;
+}
+
+.deal-score-text {
+  font-size: 16px;
+  flex: 1;
+}
+
+.deal-score-number {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 2px 8px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+}
+
+.deal-score-message {
+  font-size: 13px;
+  color: var(--pricetrack-text-secondary);
+  line-height: 1.4;
+  margin-left: 32px;
+}
+
+/* Price Drop Badge */
+.pricetrack-price-drop {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  padding: 12px;
+  border-radius: 10px;
+  margin: 12px 0;
+  animation: pricetrack-pulse-once 0.8s ease-out;
+}
+
+.price-drop-badge {
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  margin-right: 8px;
+}
+
+.price-drop-text {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+@keyframes pricetrack-pulse-once {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes pricetrack-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Wishlist Import Button */
+.pricetrack-wishlist-btn {
+  position: fixed;
+  top: 120px;
+  right: 20px;
+  z-index: 999999;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F66 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(255, 107, 53, 0.3);
+  display: flex;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  transition: all 0.3s ease;
+  animation: pricetrack-slideInRight 0.5s ease-out;
+}
+
+.pricetrack-wishlist-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(255, 107, 53, 0.4);
+  background: linear-gradient(135deg, #E55A2B 0%, #FF6B35 100%);
+}
+
+.pricetrack-wishlist-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.pricetrack-wishlist-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.wishlist-count {
+  margin-left: 6px;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+}
+
+@keyframes pricetrack-slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Override Amazon styles - make sure our widget displays properly */
+.pricetrack-widget * {
+  box-sizing: border-box;
+}
+
+.pricetrack-widget p {
+  margin: 0;
+}
+
+.pricetrack-widget button {
+  font-family: inherit;
+}
+
+.pricetrack-wishlist-btn svg {
+  flex-shrink: 0;
+}
+

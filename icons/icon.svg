@@ -1,0 +1,26 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="64" cy="64" r="60" fill="#FF6B35"/>
+  
+  <!-- Price Chart Icon -->
+  <g transform="translate(24, 32)">
+    <!-- Axes -->
+    <path d="M8 8 L8 64 L72 64" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Price Line (trending down - savings!) -->
+    <path d="M12 20 L24 28 L36 24 L48 36 L60 32 L68 48" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    
+    <!-- Price drop indicator circle -->
+    <circle cx="68" cy="48" r="6" fill="#10B981" stroke="white" stroke-width="2"/>
+    
+    <!-- Dollar sign overlay -->
+    <text x="52" y="14" fill="#FFE6DC" font-size="20" font-weight="bold" font-family="Arial, sans-serif">$</text>
+  </g>
+  
+  <!-- Notification Bell (small, top right) -->
+  <g transform="translate(90, 20)">
+    <path d="M8 6C8 4.9 8.9 4 10 4C11.1 4 12 4.9 12 6C12 10 14 11 14 11H6C6 11 8 10 8 6Z" fill="#FFE6DC"/>
+    <path d="M9.5 13C9.5 13.8 10.2 14.5 11 14.5C11.8 14.5 12.5 13.8 12.5 13" stroke="#FFE6DC" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>
+
